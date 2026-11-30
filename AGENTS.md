@@ -108,6 +108,11 @@ pytest tests/codex_adapter/ --cov=codex_adapter --cov-branch --cov-fail-under=80
   use archived benchmark launchers as the current service entrypoint. For docs-only changes, validate
   links/content; run `mkdocs build` when changing the documentation site.
   Keep `docs/` indexes and `mkdocs.yml` navigation aligned when adding pages.
+- Formal paper/thesis figures, canonical metric JSONs, and reusable plotting
+  styles live under `assets/` (using `assets/plotting/chinese_academic_style.py`,
+  Chinese Songti + English Times New Roman, 400 DPI PNG + Type-42 PDF); do not
+  leave final deliverables only in `tmp/`. Follow the
+  [Chinese academic figure guide](docs/chinese_academic_figure_guide.md).
 - Report changes, actual verification results, and anything not tested.
   Commit/push only when the user authorizes it.
 

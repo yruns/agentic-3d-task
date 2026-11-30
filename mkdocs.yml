@@ -40,6 +40,7 @@ nav:
   - Latest Handoff: handoff_2026-07-02_1313.md
   - Development Standards:
       - Python Code Agent Quality Guide: python_code_agent_quality_guide.md
+      - Chinese Academic Figure Guide: chinese_academic_figure_guide.md
   - Research:
       - Overview: research/index.md
       - Research Point 3 Decision: research/research_point3_multitask_cruise_20261005.md
