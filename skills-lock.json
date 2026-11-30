@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "skills": {
+    "scientific-visualization": {
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/scientific-visualization/SKILL.md",
+      "computedHash": "a9ea119baafe77128193200a93acf35f56ce8c52038253a4bcef4f0da41e7e70"
+    },
+    "research-writing-skill": {
+      "source": "zLanqing/codex-claude-academic-skills",
+      "sourceType": "github",
+      "skillPath": "research-writing-skill/SKILL.md",
+      "computedHash": "ce5f25f99ebb01e6d12624dbee1967226ed5b59aa914496bf7b998e9a31a6630"
+    },
+    "academic-figure-skill": {
+      "source": "TingxiYu/academic-figure-skill",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "53bea53c7c0c7c97ee483d844dde9856eb5ea971bab04a5643cdf08035aa857b"
+    }
+  }
+}

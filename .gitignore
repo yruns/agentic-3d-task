@@ -117,3 +117,11 @@ codex_modelhub_adapter/
 configs/codex_adapter.toml
 .codex-adapter/
 **/codex_adapter.local.toml
+
+# Local thesis/paper figures, canonical exports, and presentation/Word files
+/assets/
+*.ppt
+*.pptx
+*.doc
+*.docx
+

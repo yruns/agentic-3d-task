@@ -278,17 +278,34 @@ class CodexAgentRuntime:
                 result.final_response, response_validator
             ):
                 break
+            if _status_str(result.status) == "failed" and result.final_response is None:
+                # A hard transport/session failure (e.g. 409/429/upstream_rejected)
+                # must not trigger a "stop calling tools" finalization prompt on a
+                # broken session; surface CodexTurnError so callers can resume on
+                # a fresh session with tool execution intact.
+                break
             logger.info(
                 "codex turn response unusable; finalization re-ask {}/{}",
                 retry + 1,
                 max_finalization_retries,
             )
             prompt = self._finalization_prompt(result.final_response, schema)
-            attempts.append(
-                self._run_turn_bounded(
-                    thread, [TextInput(prompt)], output_schema=schema
-                )
+            final_attempt = self._run_turn_bounded(
+                thread, [TextInput(prompt)], output_schema=schema
             )
+            for _backoff_idx in range(3):
+                if (
+                    _status_str(final_attempt.status) == "failed"
+                    and final_attempt.error is not None
+                    and "409" in str(final_attempt.error)
+                ):
+                    time.sleep(2.0 * (_backoff_idx + 1))
+                    final_attempt = self._run_turn_bounded(
+                        thread, [TextInput(prompt)], output_schema=schema
+                    )
+                else:
+                    break
+            attempts.append(final_attempt)
         return attempts
 
     def _run_turn_bounded(
